@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://opendeaf.ai"><strong>Website &amp; 3D Demos</strong></a> ·
+  <a href="https://github.com/OpenDeaf/opendeaf"><strong>Source Code (Apache-2.0)</strong></a> ·
   <a href="https://huggingface.co/OpenDeaf"><strong>Hugging Face Models</strong></a> ·
   <a href="https://opendeaf.ai/charter/"><strong>Data &amp; Ethics Charter</strong></a> ·
   <a href="https://opendeaf.ai/eval/"><strong>Deaf Blind Eval</strong></a> ·
