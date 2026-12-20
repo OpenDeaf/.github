@@ -7,7 +7,7 @@
 <h1 align="center">OpenDeaf</h1>
 
 <p align="center">
-  <strong>Open-weights foundation models that turn text, voice, and documents into continuous 3D sign-language video.</strong><br/>
+  <strong>Open-weights foundation models for real-time 3D sign language generation from text, speech, and documents.</strong><br/>
   Starting deeply with Hong Kong Sign Language (HKSL). Built to scale across sign languages.
 </p>
 
@@ -22,7 +22,7 @@
 
 ---
 
-More than 70 million Deaf people worldwide use over 300 distinct sign languages, yet sign language remains largely absent from modern AI. OpenDeaf is an open-weights research and engineering effort focused on one thing: translating text, speech, and complex documents into anatomically clear, continuous 3D sign-language video.
+More than 70 million Deaf people worldwide use over 300 distinct sign languages, yet sign language remains largely absent from modern AI. OpenDeaf is an open-weights research and engineering effort focused on one thing: real-time 3D sign language generation — translating text, speech, and complex documents into anatomically clear, continuous 3D signing.
 
 Our architecture separates language understanding (**60+ input languages**) from a shared 3D kinematic motion engine (**55 continuous 3D joint rotations (`rot6d`)** and **ARKit-52 facial controls**). We are starting with **Hong Kong Sign Language (HKSL)** — an underserved, grammar-rich language paired with spoken Cantonese — because doing one sign language honestly is how we earn the right to scale with Deaf communities to ASL, CSL, BSL, JSL, LSF, Auslan, and beyond.
 
