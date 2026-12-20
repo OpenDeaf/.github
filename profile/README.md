@@ -24,12 +24,12 @@
 
 More than 70 million Deaf people worldwide use over 300 distinct sign languages, yet sign language remains largely absent from modern AI. OpenDeaf is an open-weights research and engineering effort focused on one thing: translating text, speech, and complex documents into anatomically clear, continuous 3D sign-language video.
 
-Our architecture separates language understanding (**60+ input languages**) from a shared 3D kinematic motion engine (**55 bone rotations in `rot6d`** and **ARKit-52 facial controls**). We are starting with **Hong Kong Sign Language (HKSL)** — an underserved, grammar-rich language paired with spoken Cantonese — because doing one sign language honestly is how we earn the right to scale with Deaf communities to ASL, CSL, BSL, JSL, LSF, Auslan, and beyond.
+Our architecture separates language understanding (**60+ input languages**) from a shared 3D kinematic motion engine (**55 continuous 3D joint rotations (`rot6d`)** and **ARKit-52 facial controls**). We are starting with **Hong Kong Sign Language (HKSL)** — an underserved, grammar-rich language paired with spoken Cantonese — because doing one sign language honestly is how we earn the right to scale with Deaf communities to ASL, CSL, BSL, JSL, LSF, Auslan, and beyond.
 
 ### Two ways to run OpenDeaf1
 
 - **Offline Edge (`OpenDeaf1-0.8B`)** — A single **588 MB** package running **100% offline** on iPhone and Apple Silicon Macs (~85 ms end-to-end, even in airplane mode). No cloud, no telemetry, free for everyday personal use.
-- **3D Translation Engine & API (`OpenDeaf1-4B` / `35B-A3B-Pro`)** — Streaming 3D signing and structured official-document translation (PDF / DOCX / HTML with deterministic parsing and V1–V6 safety checks) for apps, broadcasts, hospitals, and public agencies, via [cloud API](https://opendeaf.ai/api/) or [on-premise servers](https://opendeaf.ai/enterprise/).
+- **3D Translation Engine & API (`OpenDeaf1-4B` / `35B-A3B-Pro`)** — Streaming 3D signing and structured official-document translation (PDF / DOCX / HTML with deterministic parsing and 6-point deterministic verification) for apps, broadcasts, hospitals, and public agencies, via [cloud API](https://opendeaf.ai/api/) or [on-premise servers](https://opendeaf.ai/enterprise/).
 
 > **Early research preview** · `"human_or_deaf_validation": false`
 >
@@ -42,9 +42,9 @@ Our architecture separates language understanding (**60+ input languages**) from
 | Model | Role | Highlights | License | Weights |
 | :--- | :--- | :--- | :--- | :--- |
 | **`OpenDeaf1-0.8B`** | Offline Edge | 588 MB · Apple MLX 4-bit + CoreML Motion · ~85 ms offline | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B) |
-| **`OpenDeaf1-4B`** | Streaming planner | 4.0B · `extra833` F1 `0.7906` · 0 false assertions on `held107` | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-4B) |
-| **`OpenDeaf1-35B-A3B-Pro`** | Document planner | 3B active / 35B MoE · `360/360` Cant. status · `0.8059` F1 | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro) |
+| **`OpenDeaf1-4B`** | Streaming planner | 4.0B · Event & polarity F1 `0.7906` (`extra833`) · 0 false assertions (`held107`) | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-4B) |
+| **`OpenDeaf1-35B-A3B-Pro`** | Document planner | 3B active / 35B MoE · `360/360` Cantonese polarity · `0.8059` event F1 | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro) |
 | **`OpenDeaf1-Motion-32M-Fast`** | 4-step CFM 3D motion | 31.6M · `17.25 ms` Apple Silicon / `36.5 ms` GPU · `0.0 mm` pen | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast) |
-| **`OpenDeaf1-VAE-10M`** | 6-group 3D motion codec | 9.7M · 55-bone `rot6d` + ARKit-52 · `6.17 ms` decode | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M) |
+| **`OpenDeaf1-VAE-10M`** | Part-factorized 3D Motion VAE | 9.7M · 55-bone `rot6d` + ARKit-52 · `6.17 ms` decode | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M) |
 
 <sub>Code is Apache-2.0. The v1 motion weights are a research preview with upstream dataset restrictions (including SignVerse-2M, CC BY-NC 4.0). Built with gratitude on top of Qwen, HKSL linguistic research (including Felix Sze 2022), open 3D motion datasets, Apple MLX/CoreML, and VRM standards. See our [Data & Ethics Charter](https://opendeaf.ai/charter/).</sub>
