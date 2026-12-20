@@ -7,55 +7,44 @@
 <h1 align="center">OpenDeaf</h1>
 
 <p align="center">
-  <strong>The World's First Open-Weights Foundation Model Family for 3D Sign Language.</strong><br/>
-  OpenDeaf1 is built to scale to every sign language on Earth.<br/>
-  Hong Kong Sign Language (HKSL) is our flagship release and first benchmark.
+  <strong>Open-weights foundation models that turn text, voice, and documents into continuous 3D sign-language video.</strong><br/>
+  Starting deeply with Hong Kong Sign Language (HKSL). Built to scale across sign languages.
 </p>
 
 <p align="center">
-  <a href="https://opendeaf.ai"><strong>Website &amp; 3D Demos</strong></a> ·
-  <a href="https://github.com/OpenDeaf/opendeaf"><strong>Source Code (Apache-2.0)</strong></a> ·
-  <a href="https://huggingface.co/OpenDeaf"><strong>Hugging Face Models</strong></a> ·
-  <a href="https://opendeaf.ai/charter/"><strong>Data &amp; Ethics Charter</strong></a> ·
-  <a href="https://opendeaf.ai/eval/"><strong>Deaf Blind Eval</strong></a> ·
+  <a href="https://opendeaf.ai"><strong>Website &amp; Demos</strong></a> ·
+  <a href="https://github.com/OpenDeaf/opendeaf"><strong>Source Code</strong></a> ·
+  <a href="https://huggingface.co/OpenDeaf"><strong>Model Weights</strong></a> ·
+  <a href="https://opendeaf.ai/charter/"><strong>Data Charter</strong></a> ·
+  <a href="https://opendeaf.ai/eval/"><strong>Blind Eval</strong></a> ·
   <a href="https://outsmartchad.com/writing/2026-12-19-opendeaf1-two-tier-sign-language/"><strong>Technical Report</strong></a>
 </p>
 
 ---
 
-OpenDeaf is a frontier AI lab for 3D sign language. We share a semantic backbone across **60+ input languages** and a 3D motion engine across the model family. The engine represents 55 bone rotations in `rot6d` and facial movement with ARKit-52. Extending OpenDeaf1 to ASL, CSL, BSL, JSL, LSF, Auslan and beyond requires language-specific grammar, vocabulary and evaluation by Deaf signers.
+More than 70 million Deaf people worldwide use over 300 distinct sign languages, yet sign language remains largely absent from modern AI. OpenDeaf is an open-weights research and engineering effort focused on one thing: translating text, speech, and complex documents into anatomically clear, continuous 3D sign-language video.
 
-### Offline Edge for everyday conversations
+Our architecture separates language understanding (**60+ input languages**) from a shared 3D kinematic motion engine (**55 bone rotations in `rot6d`** and **ARKit-52 facial controls**). We are starting with **Hong Kong Sign Language (HKSL)** — an underserved, grammar-rich language paired with spoken Cantonese — because doing one sign language honestly is how we earn the right to scale with Deaf communities to ASL, CSL, BSL, JSL, LSF, Auslan, and beyond.
 
-[**OpenDeaf1-0.8B Edge**](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B) runs **100% offline** on iPhone and Apple Silicon Macs, even in airplane mode. One **588 MB** package combines a 4-bit MLX planner with CoreML 3D motion at **~85 ms** end to end. Everyday conversations stay on your device. No cloud, telemetry or subscription. Free forever for personal use.
+### Two ways to run OpenDeaf1
 
-### 3D Sign Translation API for developers and institutions
+- **Offline Edge (`OpenDeaf1-0.8B`)** — A single **588 MB** package running **100% offline** on iPhone and Apple Silicon Macs (~85 ms end-to-end, even in airplane mode). No cloud, no telemetry, free for everyday personal use.
+- **3D Translation Engine & API (`OpenDeaf1-4B` / `35B-A3B-Pro`)** — Streaming 3D signing and structured official-document translation (PDF / DOCX / HTML with deterministic parsing and V1–V6 safety checks) for apps, broadcasts, hospitals, and public agencies, via [cloud API](https://opendeaf.ai/api/) or [air-gapped workstations](https://opendeaf.ai/enterprise/).
 
-Use the [hosted cloud API](https://opendeaf.ai/api/) for high-throughput apps and broadcasts, or run an [air-gapped workstation](https://opendeaf.ai/enterprise/) inside an enterprise, hospital or public agency.
-
-- **OpenDeaf1-4B** streams 3D signing into developer apps and live broadcasts.
-- **OpenDeaf1-35B-A3B Pro** processes complex official PDFs with deterministic parsing and V1–V6 safety checks. Parsing took **20.6 ms** on a four-page government document.
-
-Pro scored **360/360** on Cantonese grammatical status, **356/360** across 60 input languages and **0.8059 F1** on directed events.
-
-> **Research preview** · `"human_or_deaf_validation": false`
+> **Early research preview** · `"human_or_deaf_validation": false`
 >
-> These are automated benchmarks. Use qualified interpreters in medical, legal, financial and emergency settings. [Help evaluate HKSL clips without captions →](https://opendeaf.ai/eval/)
+> All reported figures are automated engineering benchmarks. Never rely on machine translation alone in medical, legal, financial, or emergency settings. Native HKSL signers and interpreters are warmly invited to review clips without captions at [opendeaf.ai/eval](https://opendeaf.ai/eval/).
 
 ---
 
-### OpenDeaf1 model family
+### OpenDeaf1 Model Family
 
-| Model | Role | Specs | License | Weights |
+| Model | Role | Highlights | License | Weights |
 | :--- | :--- | :--- | :--- | :--- |
 | **`OpenDeaf1-0.8B`** | Offline Edge | 588 MB · Apple MLX 4-bit + CoreML Motion · ~85 ms offline | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B) |
-| **`OpenDeaf1-4B`** | Streaming API planner | 4.0B · `extra833` F1 `0.7906` · 0 false assertions on `held107` | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-4B) |
-| **`OpenDeaf1-35B-A3B-Pro`** | Document API planner | 3B active / 35B MoE · `360/360` Cant. status · `0.8059` F1 | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro) |
-| **`OpenDeaf1-Motion-32M-Fast`** | 4-Step Shortcut CFM DiT 3D Motion | 31.6M params · `17.25 ms` Apple Silicon / `36.5 ms` GPU · `0.0 mm` pen | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast) |
-| **`OpenDeaf1-VAE-10M`** | 6-Group 3D Kinematic Motion Codec | 9.7M params · 55-Bone `rot6d` + ARKit-52 · `6.17 ms` decode | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M) |
+| **`OpenDeaf1-4B`** | Streaming planner | 4.0B · `extra833` F1 `0.7906` · 0 false assertions on `held107` | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-4B) |
+| **`OpenDeaf1-35B-A3B-Pro`** | Document planner | 3B active / 35B MoE · `360/360` Cant. status · `0.8059` F1 | Apache-2.0 | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro) |
+| **`OpenDeaf1-Motion-32M-Fast`** | 4-step CFM 3D motion | 31.6M · `17.25 ms` Apple Silicon / `36.5 ms` GPU · `0.0 mm` pen | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast) |
+| **`OpenDeaf1-VAE-10M`** | 6-group 3D motion codec | 9.7M · 55-bone `rot6d` + ARKit-52 · `6.17 ms` decode | Research preview | [Hugging Face](https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M) |
 
-<sub>Source code is Apache-2.0. The v1 motion weights are a research preview with upstream dataset restrictions, including SignVerse-2M (CC BY-NC 4.0). See the [Data & Ethics Charter](https://opendeaf.ai/charter/) and individual model cards.</sub>
-
-### Work with us
-
-We welcome Deaf signers, interpreters, linguists and engineers. [Explore the source](https://github.com/OpenDeaf/opendeaf) or [join the HKSL blind evaluation](https://opendeaf.ai/eval/).
+<sub>Code is Apache-2.0. The v1 motion weights are a research preview with upstream dataset restrictions (including SignVerse-2M, CC BY-NC 4.0). Built with gratitude on top of Qwen, HKSL linguistic research (including Felix Sze 2022), open 3D motion datasets, Apple MLX/CoreML, and VRM standards. See our [Data & Ethics Charter](https://opendeaf.ai/charter/).</sub>
