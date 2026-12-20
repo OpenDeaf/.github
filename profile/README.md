@@ -29,7 +29,7 @@ Our architecture separates language understanding (**60+ input languages**) from
 ### Two ways to run OpenDeaf1
 
 - **Offline Edge (`OpenDeaf1-0.8B`)** — A single **588 MB** package running **100% offline** on iPhone and Apple Silicon Macs (~85 ms end-to-end, even in airplane mode). No cloud, no telemetry, free for everyday personal use.
-- **3D Translation Engine & API (`OpenDeaf1-4B` / `35B-A3B-Pro`)** — Streaming 3D signing and structured official-document translation (PDF / DOCX / HTML with deterministic parsing and V1–V6 safety checks) for apps, broadcasts, hospitals, and public agencies, via [cloud API](https://opendeaf.ai/api/) or [air-gapped workstations](https://opendeaf.ai/enterprise/).
+- **3D Translation Engine & API (`OpenDeaf1-4B` / `35B-A3B-Pro`)** — Streaming 3D signing and structured official-document translation (PDF / DOCX / HTML with deterministic parsing and V1–V6 safety checks) for apps, broadcasts, hospitals, and public agencies, via [cloud API](https://opendeaf.ai/api/) or [on-premise servers](https://opendeaf.ai/enterprise/).
 
 > **Early research preview** · `"human_or_deaf_validation": false`
 >
